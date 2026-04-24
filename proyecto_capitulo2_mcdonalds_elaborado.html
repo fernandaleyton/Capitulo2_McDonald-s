@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Capítulo 2 - McDonald's</title>
+  <style>
+    :root{
+      --rojo:#d61f26;
+      --rojo-oscuro:#991b1b;
+      --amarillo:#ffc72c;
+      --amarillo-suave:#fef3c7;
+      --azul:#2563eb;
+      --verde:#16a34a;
+      --texto:#111827;
+      --gris:#6b7280;
+      --borde:#e5e7eb;
+      --fondo:#f3f4f6;
+      --card:#ffffff;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--fondo);
+      color:var(--texto);
+      line-height:1.65;
+    }
+
+    header{
+      background:
+        linear-gradient(rgba(153,27,27,.88), rgba(214,31,38,.86)),
+        url("https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1400&q=80") center/cover;
+      color:white;
+      padding:60px 20px;
+    }
+
+    .container{
+      max-width:1150px;
+      margin:0 auto;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.3fr .7fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.25);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:14px;
+      margin-bottom:14px;
+    }
+
+    h1{
+      margin:0 0 14px;
+      font-size:clamp(34px,4.5vw,56px);
+      line-height:1.05;
+    }
+
+    .subtitle{
+      font-size:18px;
+      max-width:780px;
+      opacity:.96;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:22px;
+      padding:24px;
+      backdrop-filter:blur(4px);
+    }
+
+    .hero-card h3{
+      margin-top:0;
+      color:white;
+    }
+
+    nav{
+      background:white;
+      border-bottom:1px solid var(--borde);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    nav .container{
+      display:flex;
+      gap:12px;
+      overflow-x:auto;
+      padding:12px 16px;
+    }
+
+    nav a{
+      white-space:nowrap;
+      text-decoration:none;
+      color:var(--rojo-oscuro);
+      font-weight:bold;
+      background:#fee2e2;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:14px;
+    }
+
+    main{
+      padding:28px 16px 70px;
+    }
+
+    section{
+      scroll-margin-top:80px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--borde);
+      border-radius:20px;
+      padding:26px;
+      box-shadow:0 8px 26px rgba(0,0,0,.06);
+      margin:22px 0;
+    }
+
+    h2{
+      color:var(--rojo);
+      margin-top:0;
+      font-size:30px;
+      border-bottom:3px solid #fee2e2;
+      padding-bottom:8px;
+    }
+
+    h3{
+      color:var(--rojo-oscuro);
+      margin-bottom:8px;
+    }
+
+    .grid-2,.grid-3,.grid-4{
+      display:grid;
+      gap:18px;
+    }
+
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+    .mini{
+      background:#f9fafb;
+      border:1px solid var(--borde);
+      border-radius:16px;
+      padding:18px;
+    }
+
+    .mini strong{
+      color:var(--rojo-oscuro);
+    }
+
+    .tag{
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:bold;
+      margin-bottom:10px;
+      background:#fee2e2;
+      color:var(--rojo-oscuro);
+    }
+
+    .tag.yellow{background:var(--amarillo-suave);color:#92400e}
+    .tag.blue{background:#dbeafe;color:#1e3a8a}
+    .tag.green{background:#dcfce7;color:#166534}
+    .tag.gray{background:#e5e7eb;color:#374151}
+
+    ul{
+      padding-left:20px;
+      margin-top:8px;
+    }
+
+    .highlight{
+      background:#fff7d6;
+      border-left:6px solid var(--amarillo);
+      padding:18px;
+      border-radius:14px;
+      margin:16px 0;
+    }
+
+    .example{
+      background:#fff7d6;
+      border-left:6px solid var(--amarillo);
+      padding:18px;
+      border-radius:14px;
+      margin:16px 0;
+    }
+
+    .warning{
+      background:#fff1f2;
+      border-left:6px solid var(--rojo);
+      padding:18px;
+      border-radius:14px;
+      margin:16px 0;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:14px;
+      font-size:15px;
+    }
+
+    th,td{
+      border:1px solid var(--borde);
+      padding:12px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:#f3f4f6;
+      color:#111827;
+    }
+
+    .process{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .step{
+      background:#f9fafb;
+      border:1px solid var(--borde);
+      border-radius:16px;
+      padding:16px;
+      text-align:center;
+    }
+
+    .step .num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:var(--rojo);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 8px;
+      font-weight:bold;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+      margin:20px 0;
+    }
+
+    .control{
+      background:#f9fafb;
+      border:1px solid var(--borde);
+      border-radius:16px;
+      padding:16px;
+    }
+
+    label{
+      display:block;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    input[type=range]{
+      width:100%;
+    }
+
+    .value{
+      color:var(--rojo);
+      font-weight:bold;
+    }
+
+    canvas{
+      width:100%;
+      max-width:100%;
+      background:white;
+      border:1px solid var(--borde);
+      border-radius:16px;
+      margin-top:12px;
+    }
+
+    .result{
+      background:#fff7d6;
+      border:1px solid #fde68a;
+      border-radius:16px;
+      padding:18px;
+      margin-top:12px;
+    }
+
+    footer{
+      text-align:center;
+      color:var(--gris);
+      font-size:14px;
+      margin-top:32px;
+    }
+
+    @media(max-width:980px){
+      .hero,.grid-2,.grid-3,.grid-4,.controls,.process{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container hero">
+      <div>
+        <span class="badge">Proyecto web · Capítulo 2 · Organización Industrial</span>
+        <h1>McDonald’s: naturaleza, ámbito e integración vertical de la empresa</h1>
+        <p class="subtitle">
+          Análisis aplicado del Capítulo 2 a McDonald’s, empresa de comida rápida. 
+          La página explica la empresa como sustituto del mercado, evalúa su integración vertical,
+          sus costos de transacción, sus costos de coordinación y sus mecanismos de gobernanza.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h3>Requisitos del proyecto</h3>
+        <p><strong>Dimensión teórica:</strong> comprensión rigurosa del Capítulo 2.</p>
+        <p><strong>Aplicación práctica:</strong> análisis de una industria real.</p>
+        <p><strong>Interactividad:</strong> visualización del punto óptimo de integración.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="#introduccion">Introducción</a>
+      <a href="#teoria">Teoría</a>
+      <a href="#mcdonalds">Caso McDonald’s</a>
+      <a href="#cadena">Cadena de valor</a>
+      <a href="#gobernanza">Gobernanza</a>
+      <a href="#foda">FODA</a>
+      <a href="#interactividad">Interactividad</a>
+      <a href="#conclusion">Conclusión</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="introduccion" class="card">
+      <h2>1. Introducción</h2>
+      <p>
+        El Capítulo 2, <strong>Naturaleza y ámbito de la empresa</strong>, plantea que la empresa es una institución clave
+        para entender cómo se organizan las actividades económicas. La empresa no debe analizarse solamente como una
+        unidad que transforma insumos en productos, sino como una organización que reemplaza ciertas transacciones
+        de mercado por coordinación interna.
+      </p>
+
+      <div class="highlight">
+        <strong>Idea central:</strong> la empresa existe porque usar el mercado tiene costos. Cuando negociar, contratar,
+        supervisar o resolver conflictos resulta costoso, puede ser más eficiente organizar esas actividades dentro
+        de una empresa.
+      </div>
+
+      <p>
+        Para aplicar esta teoría, se estudia el caso de <strong>McDonald’s</strong>, una empresa de comida rápida que opera
+        a nivel internacional mediante locales propios, franquicias, proveedores, estándares operativos, manuales de
+        producción, control de calidad y una marca global altamente reconocida.
+      </p>
+    </section>
+
+    <section id="teoria" class="card">
+      <h2>2. Dimensión teórica: empresa como sustituto del mercado</h2>
+
+      <div class="grid-3">
+        <div class="mini">
+          <span class="tag">Naturaleza de la empresa</span>
+          <h3>¿Qué es una empresa?</h3>
+          <p>
+            Es una institución que coordina recursos mediante una estructura interna de mando. En vez de realizar cada
+            actividad como una transacción independiente en el mercado, la empresa organiza procesos bajo una dirección común.
+          </p>
+        </div>
+
+        <div class="mini">
+          <span class="tag yellow">Ámbito de la empresa</span>
+          <h3>¿Hasta dónde debe crecer?</h3>
+          <p>
+            El ámbito depende de qué actividades conviene integrar y cuáles conviene contratar externamente.
+            La empresa se expande hasta que los costos de coordinación interna superan los beneficios de integrarse.
+          </p>
+        </div>
+
+        <div class="mini">
+          <span class="tag blue">Objetivo de la empresa</span>
+          <h3>¿Qué busca lograr?</h3>
+          <p>
+            La teoría económica suele asumir que la empresa maximiza beneficios. Sin embargo, cuando los dueños no administran
+            directamente, pueden surgir problemas de agencia entre propietarios, gerentes y operadores.
+          </p>
+        </div>
+      </div>
+
+      <h3>2.1 Costos de transacción</h3>
+      <p>
+        Los costos de transacción son los costos de usar el mercado. No se relacionan solo con el precio de compra,
+        sino también con el esfuerzo necesario para buscar proveedores, negociar, fiscalizar acuerdos y resolver problemas
+        cuando una parte no cumple.
+      </p>
+
+      <div class="grid-3">
+        <div class="mini">
+          <h3>Negociación</h3>
+          <p>Buscar proveedores, comparar precios, redactar contratos y definir condiciones de entrega.</p>
+        </div>
+        <div class="mini">
+          <h3>Supervisión</h3>
+          <p>Verificar calidad, inocuidad alimentaria, tiempos de entrega, higiene, trazabilidad y continuidad de suministro.</p>
+        </div>
+        <div class="mini">
+          <h3>Oportunismo</h3>
+          <p>Riesgo de que un proveedor, franquiciado o socio comercial actúe de manera ventajosa si la empresa depende demasiado de él.</p>
+        </div>
+      </div>
+
+      <h3>2.2 Costos de coordinación</h3>
+      <p>
+        Integrar actividades dentro de la empresa también genera costos. Mientras más procesos controla una empresa,
+        más compleja se vuelve la administración. Aparecen costos de monitoreo, burocracia, capacitación, supervisión
+        y control de desempeño.
+      </p>
+
+      <div class="example">
+        <strong>Equilibrio central del capítulo:</strong> integrar más actividades puede reducir costos de transacción,
+        pero aumenta costos de coordinación. El punto óptimo es aquel donde la suma de ambos costos es mínima.
+      </div>
+    </section>
+
+    <section id="mcdonalds" class="card">
+      <h2>3. Aplicación práctica: McDonald’s</h2>
+
+      <p>
+        McDonald’s pertenece a la industria de comida rápida. Su operación requiere coordinar alimentos, insumos,
+        proveedores, trabajadores, franquiciados, logística, marketing, tecnología, locales físicos y experiencia del cliente.
+        Por eso, es un caso adecuado para observar cómo una empresa combina mercado y coordinación interna.
+      </p>
+
+      <div class="grid-4">
+        <div class="mini">
+          <span class="tag">Marca</span>
+          <p>Identidad global, campañas, estándares visuales y posicionamiento.</p>
+        </div>
+        <div class="mini">
+          <span class="tag">Operación</span>
+          <p>Procesos estandarizados para preparar alimentos y atender clientes.</p>
+        </div>
+        <div class="mini">
+          <span class="tag">Proveedores</span>
+          <p>Contratos y estándares para materias primas, empaques y equipamiento.</p>
+        </div>
+        <div class="mini">
+          <span class="tag">Franquicias</span>
+          <p>Locales operados por terceros bajo reglas y control de la marca.</p>
+        </div>
+      </div>
+
+      <h3>3.1 ¿Por qué McDonald’s no usa solo el mercado?</h3>
+      <p>
+        Si McDonald’s dependiera únicamente de transacciones externas sin control interno, tendría mayores riesgos:
+        diferencias en calidad, tiempos de atención desiguales, productos inconsistentes, problemas sanitarios,
+        pérdida de reputación y una experiencia de cliente poco uniforme. Por eso, aunque muchas actividades se realizan
+        mediante proveedores o franquiciados, la empresa mantiene una fuerte coordinación central.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto del Capítulo 2</th>
+            <th>Aplicación a McDonald’s</th>
+            <th>Importancia estratégica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Empresa como sustituto del mercado</td>
+            <td>McDonald’s reemplaza la incertidumbre del mercado con manuales, estándares, contratos y supervisión.</td>
+            <td>Permite que la experiencia sea similar en distintos locales y países.</td>
+          </tr>
+          <tr>
+            <td>Costos de transacción</td>
+            <td>Negociar con proveedores y franquiciados requiere contratos, auditorías y control de cumplimiento.</td>
+            <td>Reduce riesgos de calidad, retrasos y comportamientos oportunistas.</td>
+          </tr>
+          <tr>
+            <td>Integración vertical</td>
+            <td>No produce todos sus insumos, pero controla actividades estratégicas como marca, procesos, estándares y supervisión.</td>
+            <td>Permite crecer sin asumir todos los costos de producción y operación directa.</td>
+          </tr>
+          <tr>
+            <td>Costos de coordinación</td>
+            <td>Controlar una red global de locales, franquicias y proveedores genera complejidad administrativa.</td>
+            <td>La empresa debe evitar que la burocracia reduzca eficiencia.</td>
+          </tr>
+          <tr>
+            <td>Problema de agencia</td>
+            <td>Franquiciados, gerentes y trabajadores pueden tener incentivos diferentes a los de la marca.</td>
+            <td>Se necesitan incentivos, sanciones, capacitación y monitoreo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cadena" class="card">
+      <h2>4. Cadena de valor e integración vertical de McDonald’s</h2>
+
+      <p>
+        La integración vertical se refiere al grado en que una empresa controla distintas etapas de su proceso productivo
+        o comercial. McDonald’s no está totalmente integrada, porque no produce todos sus alimentos ni opera necesariamente
+        todos sus locales de forma directa. Sin embargo, controla fuertemente los elementos que afectan la marca y la experiencia.
+      </p>
+
+      <div class="process">
+        <div class="step">
+          <div class="num">1</div>
+          <strong>Insumos</strong>
+          <p>Carne, pan, papas, bebidas, empaques y otros productos comprados a proveedores.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <strong>Logística</strong>
+          <p>Distribución hacia restaurantes bajo estándares de tiempo, higiene y conservación.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <strong>Restaurante</strong>
+          <p>Preparación rápida y estandarizada de alimentos.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <strong>Servicio</strong>
+          <p>Atención en caja, autoservicio, delivery o aplicaciones.</p>
+        </div>
+        <div class="step">
+          <div class="num">5</div>
+          <strong>Cliente</strong>
+          <p>Experiencia de consumo, percepción de marca y fidelización.</p>
+        </div>
+      </div>
+
+      <h3>4.1 Actividades más integradas</h3>
+      <div class="grid-2">
+        <div class="mini">
+          <h3>Alta integración o fuerte control</h3>
+          <ul>
+            <li>Marca y posicionamiento.</li>
+            <li>Diseño del menú.</li>
+            <li>Estándares de preparación.</li>
+            <li>Protocolos de higiene y calidad.</li>
+            <li>Capacitación operativa.</li>
+            <li>Marketing y experiencia de cliente.</li>
+            <li>Supervisión de franquicias.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h3>Menor integración o apoyo externo</h3>
+          <ul>
+            <li>Producción de materias primas.</li>
+            <li>Fabricación de empaques.</li>
+            <li>Parte de la logística.</li>
+            <li>Operación de locales franquiciados.</li>
+            <li>Servicios de mantenimiento.</li>
+            <li>Delivery por plataformas externas en algunos mercados.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <strong>Diagnóstico:</strong> McDonald’s presenta una integración vertical selectiva. Controla lo estratégico
+        para proteger su marca y estandarizar la experiencia, pero utiliza proveedores y franquiciados para crecer
+        con mayor rapidez y eficiencia.
+      </div>
+    </section>
+
+    <section id="gobernanza" class="card">
+      <h2>5. Determinantes de gobernanza en McDonald’s</h2>
+
+      <p>
+        La gobernanza corresponde a los mecanismos que usa la empresa para coordinar, controlar y alinear incentivos.
+        En McDonald’s, la gobernanza es clave porque la empresa depende de proveedores, franquiciados, gerentes,
+        trabajadores y socios logísticos.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini">
+          <span class="tag">Gobernanza interna</span>
+          <ul>
+            <li>Manual de operaciones.</li>
+            <li>Jerarquía administrativa.</li>
+            <li>Protocolos de atención y preparación.</li>
+            <li>Capacitación del personal.</li>
+            <li>Control de tiempos de servicio.</li>
+            <li>Indicadores de calidad, limpieza y ventas.</li>
+          </ul>
+        </div>
+
+        <div class="mini">
+          <span class="tag yellow">Gobernanza externa</span>
+          <ul>
+            <li>Contratos con franquiciados.</li>
+            <li>Contratos con proveedores certificados.</li>
+            <li>Auditorías de calidad.</li>
+            <li>Estándares de inocuidad alimentaria.</li>
+            <li>Reglas sobre uso de marca.</li>
+            <li>Sanciones o pérdida de franquicia por incumplimiento.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>5.1 Riesgos que debe controlar McDonald’s</h3>
+      <div class="grid-3">
+        <div class="mini">
+          <span class="tag red">Riesgo 1</span>
+          <h3>Calidad irregular</h3>
+          <p>Si un local entrega productos distintos o de mala calidad, se afecta la confianza en la marca.</p>
+        </div>
+        <div class="mini">
+          <span class="tag red">Riesgo 2</span>
+          <h3>Oportunismo</h3>
+          <p>Un franquiciado o proveedor podría reducir costos afectando estándares de higiene, servicio o producto.</p>
+        </div>
+        <div class="mini">
+          <span class="tag red">Riesgo 3</span>
+          <h3>Problemas de agencia</h3>
+          <p>Los intereses de trabajadores, gerentes o franquiciados pueden no coincidir completamente con los de la empresa.</p>
+        </div>
+      </div>
+
+      <div class="warning">
+        <strong>Relación con el Capítulo 2:</strong> estos riesgos muestran que McDonald’s no puede depender solamente del mercado.
+        Necesita contratos, monitoreo y estándares para disminuir incertidumbre, oportunismo y costos de transacción.
+      </div>
+    </section>
+
+    <section id="foda" class="card">
+      <h2>6. Análisis FODA breve aplicado a la teoría</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Fortalezas</th>
+            <th>Oportunidades</th>
+            <th>Debilidades</th>
+            <th>Amenazas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Marca global, procesos estandarizados, rapidez del servicio, experiencia reconocible y capacidad de expansión por franquicias.</td>
+            <td>Crecimiento del delivery, aplicaciones móviles, automatización, nuevos formatos de atención y adaptación del menú a mercados locales.</td>
+            <td>Alta dependencia de estándares, necesidad constante de control y complejidad para coordinar proveedores y franquiciados.</td>
+            <td>Competencia en comida rápida, cambios en hábitos alimenticios, críticas por salud, inflación de insumos y riesgos reputacionales.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Desde la mirada del Capítulo 2, las fortalezas de McDonald’s se relacionan con su capacidad de coordinar
+        procesos repetibles a gran escala. Sus debilidades aparecen cuando esa misma coordinación se vuelve costosa,
+        especialmente por la necesidad de controlar calidad y desempeño en una red extensa de locales.
+      </p>
+    </section>
+
+    <section id="interactividad" class="card">
+      <h2>7. Interactividad: punto óptimo de integración</h2>
+
+      <p>
+        El siguiente simulador representa la idea central del capítulo. Al aumentar el grado de integración,
+        los costos de transacción disminuyen porque la empresa depende menos de negociaciones externas.
+        Sin embargo, los costos de coordinación aumentan porque administrar más actividades internamente se vuelve más complejo.
+      </p>
+
+      <div class="controls">
+        <div class="control">
+          <label for="tb">Costo base de transacción: <span class="value" id="tbv">90</span></label>
+          <input id="tb" type="range" min="30" max="150" value="90">
+        </div>
+        <div class="control">
+          <label for="cb">Costo base de coordinación: <span class="value" id="cbv">10</span></label>
+          <input id="cb" type="range" min="0" max="70" value="10">
+        </div>
+        <div class="control">
+          <label for="cs">Pendiente de coordinación: <span class="value" id="csv">1.6</span></label>
+          <input id="cs" type="range" min="0.5" max="4" step="0.1" value="1.6">
+        </div>
+      </div>
+
+      <div class="result" id="resultado"></div>
+      <canvas id="grafico" width="1000" height="430"></canvas>
+
+      <div class="example">
+        <strong>Interpretación aplicada:</strong> si McDonald’s depende demasiado del mercado, puede enfrentar problemas
+        de calidad, abastecimiento o conducta oportunista. Pero si intenta integrar todo, aumentan sus costos de administración.
+        Por eso, su estrategia razonable es una integración intermedia y selectiva.
+      </div>
+    </section>
+
+    <section id="conclusion" class="card">
+      <h2>8. Conclusión general</h2>
+
+      <p>
+        El análisis del Capítulo 2 permite comprender que McDonald’s no es solamente una cadena de comida rápida.
+        Es una organización que coordina una red compleja de proveedores, trabajadores, franquiciados, locales,
+        tecnología, marketing y clientes. Esta coordinación justifica la existencia de la empresa como sustituto parcial
+        del mercado.
+      </p>
+
+      <p>
+        McDonald’s no se integra completamente porque producir todos sus insumos y operar todos sus locales directamente
+        sería costoso y complejo. Sin embargo, tampoco deja todo al mercado, porque necesita controlar calidad, tiempos,
+        higiene, reputación y experiencia del cliente. Por eso, su integración vertical es <strong>selectiva</strong>:
+        controla actividades estratégicas y externaliza aquellas donde proveedores o franquiciados pueden operar eficientemente.
+      </p>
+
+      <div class="highlight">
+        <strong>Conclusión final:</strong> McDonald’s alcanza mayor eficiencia cuando equilibra costos de transacción y costos
+        de coordinación. Ese equilibrio representa el punto óptimo de integración explicado en el Capítulo 2.
+      </div>
+
+      <h3>Referencias usadas en el proyecto</h3>
+      <ul>
+        <li>Capítulo 2. <em>Naturaleza y ámbito de la empresa</em>.</li>
+        <li>Coase, R. H. Teoría de la empresa y costos de transacción.</li>
+        <li>Williamson, O. E. Análisis de costos de transacción e integración vertical.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Proyecto web elaborado en HTML, CSS y JavaScript · Caso aplicado: McDonald’s.
+    </footer>
+  </main>
+
+  <script>
+    const tb = document.getElementById('tb');
+    const cb = document.getElementById('cb');
+    const cs = document.getElementById('cs');
+    const tbv = document.getElementById('tbv');
+    const cbv = document.getElementById('cbv');
+    const csv = document.getElementById('csv');
+    const resultado = document.getElementById('resultado');
+    const canvas = document.getElementById('grafico');
+    const ctx = canvas.getContext('2d');
+
+    function transaccion(x, t){
+      return Math.max(0, t - 0.9 * x);
+    }
+
+    function coordinacion(x, c, s){
+      return c + s * Math.pow(x, 1.4);
+    }
+
+    function eje(){
+      ctx.strokeStyle = "#374151";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(70, 30);
+      ctx.lineTo(70, 360);
+      ctx.lineTo(950, 360);
+      ctx.stroke();
+
+      ctx.fillStyle = "#111827";
+      ctx.font = "14px Arial";
+      ctx.fillText("Costo", 24, 28);
+      ctx.fillText("Grado de integración", 785, 395);
+
+      for(let i = 0; i <= 10; i++){
+        const x = 70 + i * 88;
+        ctx.strokeStyle = "#e5e7eb";
+        ctx.beginPath();
+        ctx.moveTo(x, 30);
+        ctx.lineTo(x, 360);
+        ctx.stroke();
+        ctx.fillStyle = "#6b7280";
+        ctx.fillText(String(i * 10), x - 8, 382);
+      }
+
+      for(let i = 0; i <= 6; i++){
+        const y = 360 - i * 50;
+        ctx.strokeStyle = "#e5e7eb";
+        ctx.beginPath();
+        ctx.moveTo(70, y);
+        ctx.lineTo(950, y);
+        ctx.stroke();
+      }
+    }
+
+    function linea(tipo, color, etiqueta, t, c, s, posY){
+      ctx.beginPath();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = color;
+
+      for(let i = 0; i <= 100; i++){
+        let costo = 0;
+        if(tipo === "T") costo = transaccion(i, t);
+        if(tipo === "C") costo = coordinacion(i, c, s);
+        if(tipo === "TT") costo = transaccion(i, t) + coordinacion(i, c, s);
+
+        const px = 70 + i * 8.8;
+        const py = 360 - costo * 2.3;
+
+        if(i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.fillRect(735, posY - 8, 18, 8);
+      ctx.fillStyle = "#111827";
+      ctx.font = "14px Arial";
+      ctx.fillText(etiqueta, 760, posY);
+    }
+
+    function optimo(t, c, s){
+      let mejorX = 0;
+      let mejorCosto = Infinity;
+
+      for(let x = 0; x <= 100; x++){
+        const total = transaccion(x, t) + coordinacion(x, c, s);
+        if(total < mejorCosto){
+          mejorCosto = total;
+          mejorX = x;
+        }
+      }
+
+      const px = 70 + mejorX * 8.8;
+      const py = 360 - mejorCosto * 2.3;
+
+      ctx.fillStyle = "#111827";
+      ctx.beginPath();
+      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.setLineDash([6,6]);
+      ctx.strokeStyle = "#111827";
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px, 360);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = "bold 14px Arial";
+      ctx.fillText("Óptimo", px + 10, py - 10);
+
+      resultado.innerHTML =
+        "<strong>Resultado:</strong> el nivel óptimo de integración es aproximadamente <strong>" + mejorX + "%</strong>. " +
+        "En ese punto, la suma entre costos de transacción y costos de coordinación es la más baja. " +
+        "Aplicado a McDonald’s, significa que la empresa debe controlar actividades estratégicas como marca, estándares, calidad y experiencia del cliente, " +
+        "pero no necesariamente producir internamente todos los insumos ni operar directamente todos los locales.";
+    }
+
+    function render(){
+      const t = parseFloat(tb.value);
+      const c = parseFloat(cb.value);
+      const s = parseFloat(cs.value);
+
+      tbv.textContent = t;
+      cbv.textContent = c;
+      csv.textContent = s.toFixed(1);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      eje();
+      linea("T", "#dc2626", "Costos de transacción", t, c, s, 55);
+      linea("C", "#2563eb", "Costos de coordinación", t, c, s, 80);
+      linea("TT", "#111827", "Costo total", t, c, s, 105);
+      optimo(t, c, s);
+    }
+
+    [tb, cb, cs].forEach(el => el.addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>
